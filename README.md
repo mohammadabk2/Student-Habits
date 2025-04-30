@@ -14,6 +14,10 @@
 
 `conda activate MLCourse`
 
-## update the env
+## export changes in the env
 
 `conda env export --name MLCourse > environment.yml`
+
+## update yml file
+
+`conda env update -f environment.yml --prune`
