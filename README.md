@@ -12,11 +12,11 @@
 
 ## run the environment
 
-`conda activate MLCourse`
+`conda activate hw2`
 
 ## export changes in the env
 
-`conda env export --name MLCourse > environment.yml`
+`conda env export --name hw2 > environment.yml`
 
 ## update yml file
 
