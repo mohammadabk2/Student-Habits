@@ -1,24 +1,127 @@
 ## Project Title
-
+Student Habits and Academic Performance
 ### Course
+Machine Learning (למידה חישובית)
 ### Authors (Names and IDs) / שמות ות"ז
+Jad Jaraisy - 211758057
+Mohammed Abu Khdeir - 212718818
 ### Date
-
+14/09/2025
 ## Executive Summary
 
 ## Problem Definition
 ### Background and Motivation
+Academic performance is shaped by daily habits—how long we study, how we sleep, and how much time we spend on devices and social platforms. Many students, including us, find it challenging to maintain routines that support learning in the presence of constant digital distractions. This project uses a realistic, simulated dataset of 1,000 students to examine these relationships at scale, moving beyond anecdotes to measurable patterns. Our motivation is to identify which habits most strongly correlate with performance and to turn those findings into practical guidance for students and instructors.
 ### Problem Statement
+We seek to model and predict final exam scores from pre‑exam lifestyle habits using a simulated dataset of 1,000 students with 15+ variables. Each row corresponds to one student; candidate inputs include study hours, sleep duration/regularity, social media and device usage, diet quality, and mental health indicators. The primary task is supervised regression on a continuous target (final score); we also consider a classification variant that predicts whether a student achieves a high grade (e.g., ≥85). We will engineer and encode features into a numeric vector suitable for machine learning and evaluate models against a simple baseline.
 ### Success Criteria and KPIs
+- Primary objective (regression): Accurately predict final exam scores from pre‑exam lifestyle features on a held‑out test set.
+- Baseline: Outperform a naïve historical-mean (or median) predictor by a meaningful margin.
+
+KPIs for regression (primary task):
+- MAE ≤ 5 points on the test set (or RMSE ≤ 7 points), and R² ≥ 0.40.
+- Calibration: Predicted vs. actual regression slope near 1.0 (±0.1) with small bias.
+- Robustness: Performance does not degrade by more than 10% MAE across behavior-based cohorts (e.g., low vs. high study hours, low vs. high screen time).
+- Interpretability: Stable top contributing features (via permutation/SHAP) consistent across resamples.
+
+KPIs for classification (optional high-grade variant, e.g., ≥85):
+- AUROC ≥ 0.75 and balanced accuracy ≥ 0.70 on the test set.
+- F1 for the positive class ≥ 0.70 at a chosen operating point.
+- Probability calibration: ECE ≤ 0.05.
+
+Reproducibility criteria:
+- End-to-end training/evaluation is reproducible with fixed seeds, documented environment, and ≤ ±1% variation in KPIs across reruns.
 ### Assumptions and Constraints
+Assumptions:
+- The dataset is simulated but constructed to reflect realistic student behavior patterns and noise.
+- Each row represents a unique student; records are independent and identically distributed across folds.
+- All predictor features are available prior to the final exam, avoiding label leakage.
+- Target is continuous (final score); the ≥85 threshold defines the optional classification label.
+- Relationships between features and target are approximately stationary within the dataset splits.
+
+Constraints:
+- Scope: This is a predictive study, not a causal analysis; we do not claim that changing a feature will change outcomes without further experimentation.
+- Data availability: No external enrichment or post-exam signals will be used; missing values may require imputation, which will be documented.
+- Ethics and use: Insights are intended for supportive guidance, not punitive decisions; no sensitive demographic attributes are modeled.
+- Compute/time: Models should train and evaluate on a standard laptop within reasonable time (e.g., <10 minutes per model configuration).
+- Evaluation: All KPIs are reported on a held‑out test split; hyperparameters are tuned only on training/validation data to prevent overfitting.
 
 ## Data
 ### Sources and Licensing
+Source: Simulated dataset of 1,000 students created for educational practice, reflecting realistic relationships between lifestyle habits and academic performance (study hours, sleep patterns, social media/device usage, diet quality, mental health, and final exam scores).
+
+Access/Location: https://www.kaggle.com/datasets/jayaantanaath/student-habits-vs-academic-performance/data
+
+Licensing: Intended for educational and research use. No personally identifiable information (PII) is present; all data are synthetic.
 ### Data Collection Methodology
+Because the dataset is synthetic, “collection” refers to generation. Records were produced by sampling plausible habit distributions and encoding relationships commonly reported in educational literature (e.g., more study time and adequate sleep positively associated with performance; excessive screen time negatively associated). Noise was added to reflect real-world variability and to avoid trivial predictability. The target (final exam score) was generated from a latent function combining key habits with stochastic noise and bounded to a realistic score range.
+
+Key methodological notes:
+- One row per student.
+- Features represent daily/per-day measures or per-day averages (e.g., study hours per day, sleep per night, screen time per day).
+- No post-exam features were used to generate predictors to avoid label leakage by construction.
 ### Raw Schema and Field Definitions
+The exact column names may vary; align this schema with the actual dataset at load time. Where possible, we express behavioral features as per-day averages; if a source field is weekly, we convert it to a per-day rate for consistency.
+
+| Column | Type | Unit/Range | Description | Example |
+|---|---|---|---|---|
+| student_id | string/int | n/a | Unique student identifier (synthetic) | 527 |
+| age | int | years | Student age | 20 |
+| gender | string | category | Gender (e.g., Male/Female/Other) | Female |
+| study_hours_per_day | float | hours/day | Average hours spent studying per day | 2.0 |
+| social_media_hours | float | hours/day | Daily time on social media | 1.5 |
+| netflix_hours | float | hours/day | Daily time watching Netflix | 0.8 |
+| part_time_job | string/bool | yes/no | Whether the student has a part-time job | yes |
+| attendance_percentage | float | 0–100 | Percentage of classes attended | 92.0 |
+| sleep_hours | float | hours/night | Average nightly sleep duration | 7.0 |
+| diet_quality | string | category | Diet quality (e.g., Poor/Fair/Good) | Good |
+| exercise_frequency | int | days/week | Days exercised per week | 3 |
+| parental_education_level | string | category | Highest parental education level | Bachelor |
+| internet_quality | string | category | Internet quality (e.g., Poor/Average/Good) | Good |
+| mental_health_rating | int | 1–10 | Self-reported mental health rating | 7 |
+| extracurricular_participation | string/bool | yes/no | Participation in extracurriculars | no |
+| exam_score | float | 0–100 | Final exam score (target) | 84.0 |
 ### Dataset Size and Time Range
+- Size: 1,000 students (one record per student).
+- Features: 15+ predictors capturing habits and context; one continuous target (final exam score).
+- Time frame: Single academic term snapshot (aggregated behaviors over the term); no explicit timestamps in this release.
+- Splits (planned): 70% train, 15% validation, 15% test with stratification on binned target to preserve outcome distribution.
 ### Data Quality Assessment
+Checks performed/planned:
+- Schema conformance: data types, valid ranges, and categorical domains.
+- Missingness: quantify per-column NA rates; decide imputation strategies; add missingness indicators if needed.
+- Duplicates/outliers: detect duplicate IDs; identify extreme values using robust thresholds (e.g., IQR or MAD).
+- Consistency: verify logical constraints (e.g., 0 ≤ attendance_rate ≤ 1; 0 ≤ study_hours; sleep_hours within human bounds).
+- Target sanity: score distribution within 0–100; no impossible values.
+- Correlation sanity: expected signs (e.g., study_hours positive, excessive screen_time negative) present but not perfect, indicating added noise.
+- Leakage scan: ensure predictors could plausibly be known before the exam.
+
+Observed notes (to be updated after EDA):
+- After inspecting missingness in the features, the only feature containing missing values (NA) is parental education, the ratio of parents without education is 9.1%.
+- No Anomalies were found.
 ### Initial EDA Highlights
+**All summaries use n=1000 unless noted, outlier rule used is 1.5xIQR fence**
+- Distribution of target (`exam_score`):
+  - shape: negatively skewed (left-tailed)
+  - n: 1000
+  - mean: 69.6
+  - median: 70.5
+  - standard deviation: 16.88
+  - min: 18.4
+  - max: 100.0
+  - quartiles (IQR): Q1=58.4, Q2=70.5, Q3=81.3
+- Univariate distributions (continuous):
+  - Age (years): Discrete uniform distribution on [17, 24] approximately zero skew, median=20, mean=20.4, IQR=4.25, no outliers.
+  - Study hours per day (hours): Unimodal distribution slightly positively skewed on [0, 8.3], median=3.5, mean=3.55, IQR=1.9, no outliers.
+- Categorical levels: [feature] — [top categories, proportions].
+- Missingness: [columns with NA and rates]; handling strategy: [impute/drop/indicator].
+- Validity and outliers: [invalid values found?]; outlier rule: [IQR/MAD/z]; action: [cap/remove/leave].
+- Bivariate relationships with target: [feature] — [positive/negative/nonlinear]; [notes on thresholds/diminishing returns].
+- Correlations: [top correlated pairs]; multicollinearity risk: [yes/no]; action: [feature selection/regularization].
+- Candidate interactions: [feature A × feature B]; rationale: [why it might matter].
+- Cohorts for robustness (to be evaluated later): [cohort definitions, e.g., low/high study hours; low/high social media].
+- Transformations/encoding plan: [scaling method], [log/winsorize], [categorical encoding].
+- Figures to include: [histograms/boxplots], [scatter + smoothing], [correlation heatmap], [partial dependence/SHAP after modeling].
 
 ## Data Preparation
 ### Cleaning and Preprocessing Steps
