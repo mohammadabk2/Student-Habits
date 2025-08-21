@@ -4,9 +4,9 @@ Student Habits and Academic Performance
 
 ## Course
 
-Machine Learning (למידה חישובית)
+Machine Learning
 
-### Authors (Names and IDs) / שמות ות"ז
+### Authors (Names and IDs)
 
 Jad Jaraisy - 211758057
 Mohammed Abu Khdeir - 212418818
@@ -149,7 +149,15 @@ Observed notes (to be updated after EDA):
   - quartiles (IQR): Q1=58.4, Q2=70.5, Q3=81.3
 - Univariate distributions (continuous):
   - Age (years): Discrete uniform distribution on [17, 24] approximately zero skew, median=20, mean=20.4, IQR=4.25, no outliers.
-  - Study hours per day (hours): Unimodal distribution slightly positively skewed on [0, 8.3], median=3.5, mean=3.55, IQR=1.9, no outliers.
+  - Study hours per day (hours): Unimodal distribution slightly positively skewed on [0, 8.3], median=3.5, mean=3.55, IQR=1.9, 7 outliers.
+  - Social media hours per day (hours): Right‑skewed with most students at low usage [0, 7.2], median=2.5, mean=2.50, IQR=1.6, 5 outliers.
+  - Netflix Hours per day (hours): Slight positive skew on [0, 5.4], median=1.8, mean=1.8, IQR=1.525, 4 outliers.
+  - Attendance percentage (%): Roughly normal distribution with a slightly negative skew on [56, 100], median=84.4, mean=84.13, IQR=13.025, 3 outliers.
+  - Sleep hours (hours): Symmetric distribution on [3.2, 10.0], median=6.5, mean=6.47, IQR=1.7, 2 outliers.
+  - Exercise frequency (times per week): Bimodal distribution with peaks at 1 and 5 on [0, 6], median=3, mean=3.04, IQR=4, no outliers.
+  - Mental health rating (1-10): Left‑skewed with most students rating their mental health highly on [1, 10], median=5, mean=5.43, IQR=5, no outliers.
+  - Exam score (%): Symmetrical, unimodal, slightly right-skewed distribution on [18.4, 100], median=70.5, mean=69.6, IQR=22.85, 2 outliers.
+
 - Categorical levels: [feature] — [top categories, proportions].
 - Missingness: [columns with NA and rates]; handling strategy: [impute/drop/indicator].
 - Validity and outliers: [invalid values found?]; outlier rule: [IQR/MAD/z]; action: [cap/remove/leave].
