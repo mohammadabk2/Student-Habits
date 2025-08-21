@@ -161,11 +161,41 @@ Observed notes (to be updated after EDA):
 - Figures to include: [histograms/boxplots], [scatter + smoothing], [correlation heatmap], [partial dependence/SHAP after modeling].
 
 ## Data Preparation
+
 ### Cleaning and Preprocessing Steps
+
+- Minimal preprocessing was required because the synthetic dataset is already clean and conforms to the expected schema.
+- Convert text/binary-like fields to numeric binaries for modeling:
+  - part_time_job: {yes → 1, no → 0}
+  - extracurricular_participation: {yes → 1, no → 0}
+  - parental_education_missing_indicator: 1 if parental_education is NA, else 0 (parental_education itself is imputed or encoded separately).
+- Keep other categorical features encoded as planned (ordinal mapping for diet_quality/internet_quality; one‑hot for nominal categories like gender when needed).
+- Save the mapping rules and encoders to ensure reproducibility.
+
 ### Missing Values and Outliers
+
+- Only parental_education contains missing values (~9.1%): impute with "Unknown" for encoding and retain a binary missingness indicator.
+- No additional missing-value imputation is required for other fields.
+- Outlier handling is minimal: inspect and cap extreme values if they exceed realistic bounds; by default we prefer winsorization over removal to keep the full n=1000.
+
 ### Label Definition (if supervised)
+
+- Primary label: exam_score (continuous).
+- Optional binary label: high_grade = 1 if exam_score ≥ 85 else 0.
+
 ### Feature Vector Design
+
+- Use raw numeric features as-is after simple conversions above.
+- Derived binaries:
+  - has_parental_education = 1 if parental_education not NA, else 0.
+  - part_time_job_binary, extracurricular_binary as described.
+- Preserve most original measurements (study_hours_per_day, sleep_hours, screen time, attendance, etc.) with only scaling applied at modeling time.
+
 ### Train/Validation/Test Split
+
+- No duplicate student_id values were found; no duplicate removal step was necessary.
+- Split strategy: stratified on binned exam_score (70/15/15), random_state=42.
+- Fit any imputers/encoders only on training data and apply to validation/test to avoid leakage.
 
 ## Methodology
 ### Baseline
