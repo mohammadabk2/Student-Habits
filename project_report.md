@@ -122,8 +122,7 @@ The exact column names may vary; align this schema with the actual dataset at lo
 Checks performed/planned:
 
 - Schema conformance: data types, valid ranges, and categorical domains.
-- Missingness: quantify per-column NA rates; decide imputation strategies; add missingness indicators if needed.
-- Duplicates/outliers: detect duplicate IDs; identify extreme values using robust thresholds (e.g., IQR or MAD).
+- Missingness: quantify per-column NA rates; decide imputation strategies; add missingness indicators if needed. 
 - Consistency: verify logical constraints (e.g., 0 ≤ attendance_rate ≤ 1; 0 ≤ study_hours; sleep_hours within human bounds).
 - Target sanity: score distribution within 0–100; no impossible values.
 - Correlation sanity: expected signs (e.g., study_hours positive, excessive screen_time negative) present but not perfect, indicating added noise.
@@ -136,8 +135,8 @@ Observed notes (to be updated after EDA):
 
 ### Initial EDA Highlights
 
-#### **All summaries use n=1000 unless noted, outlier rule used is 1.5xIQR fence**
-
+**All summaries use n=1000 unless noted**
+**Outliers are detected using tukey's fence, upper fence = Q3 + 1.5 x IQR, lower fence = Q1 - 1.5 x IQR**
 - Distribution of target (`exam_score`):
   - shape: negatively skewed (left-tailed)
   - n: 1000
@@ -176,15 +175,15 @@ Observed notes (to be updated after EDA):
 - Convert text/binary-like fields to numeric binaries for modeling:
   - part_time_job: {yes → 1, no → 0}
   - extracurricular_participation: {yes → 1, no → 0}
-  - parental_education_missing_indicator: 1 if parental_education is NA, else 0 (parental_education itself is imputed or encoded separately).
-- Keep other categorical features encoded as planned (ordinal mapping for diet_quality/internet_quality; one‑hot for nominal categories like gender when needed).
+- Multi‑class categorical features will be one‑hot encoded (each category becomes a binary indicator). For `parental_education`, include a missingness indicator.
+- Keep other categorical features encoded as planned (ordinal mapping for diet_quality/internet_quality)
 - Save the mapping rules and encoders to ensure reproducibility.
 
 ### Missing Values and Outliers
 
 - Only parental_education contains missing values (~9.1%): impute with "Unknown" for encoding and retain a binary missingness indicator.
 - No additional missing-value imputation is required for other fields.
-- Outlier handling is minimal: inspect and cap extreme values if they exceed realistic bounds; by default we prefer winsorization over removal to keep the full n=1000.
+- Outlier handling is minimal: only adaboost is sensitive to outliers so we will test before handling and after handling them with winsorization method in order to preserve n=1000 samples.
 
 ### Label Definition (if supervised)
 
@@ -193,11 +192,12 @@ Observed notes (to be updated after EDA):
 
 ### Feature Vector Design
 
-- Use raw numeric features as-is after simple conversions above.
+- Use raw numeric features as-is.
 - Derived binaries:
-  - has_parental_education = 1 if parental_education not NA, else 0.
+  - missing_parental_education = 1 if parental_education is NA, else 0.
   - part_time_job_binary, extracurricular_binary as described.
-- Preserve most original measurements (study_hours_per_day, sleep_hours, screen time, attendance, etc.) with only scaling applied at modeling time.
+- Categorical features: one-hot encode multi-class features; use ordinal mapping for `diet_quality` and `internet_quality` (state the order). For linear models, drop one dummy to avoid multicollinearity; keep all for trees.
+- Preserve original measurements (study_hours_per_day, sleep_hours, social_media_hours, netflix_hours, attendance, etc.); any scaling happens at modeling time via the pipeline.
 
 ### Train/Validation/Test Split
 
