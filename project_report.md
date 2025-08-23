@@ -87,7 +87,18 @@ Simulated dataset of 1,000 students for educational use (no PII). Link: [Kaggle 
   - extracurricular participation: Yes 31.8% (318), No 68.2% (682).
 
 - Validity and outliers: No invalid values found; outlier rule: IQR Tukey's fence; action: fitting caps on training folds only (pipeline/CV); test untouched.
-- Associations and correlations (train only after split): brief target–feature associations and correlation summary.[TODO]
+- Associations and correlations (train only after split):
+
+  **Using Pearson method for numeric vs numeric correlation matrix on 3rd round we get:**
+  - Study hours per day very positively correlated with exam score with a correlation of 0.827.
+  - Mental health rating also positively correlated with exam score with a correlation of 0.329.
+  - Attendance percentage, sleep hours and exercise frequency all positively correlated with exam score with a correlation of 0.102, 0.125 and 0.147 respectively.
+  - Social media hours and netflix hours negatively correlated with exam score with a correlation of -0.193 and -0.167 respectively.
+
+  
+  
+  **Spearman correlations on the training set were nearly identical to Pearson, indicating relationships are largely monotonic.**
+  **Low pairwise correlations (|r| < 0.1) among features; however, this does not rule out nonlinear or interaction effects.**
 - Candidate interactions (if tested): list only those included in models.[TODO]
 
 ## Data Preparation
