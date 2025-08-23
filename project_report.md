@@ -101,6 +101,12 @@ Simulated dataset of 1,000 students for educational use (no PII). Link: [Kaggle 
   **Using Chi-square, Cramér's V and p-value to evaluate relationships of categorical vs categorical features:**
   All p-values > 0.05, and all Cramér's V ≤ 0.08, no observed evidence of association and any relationship is negligible in strength.
 
+  **Using point-biserial for numeric vs binary-categorical:**
+  On the training set, numeric–binary associations were negligible (|r| ≤ 0.053) and not significant (all p > 0.1).
+
+  **Using one-way ANOVA for multi-level categorical vs continuous numerical target:**
+  On the training set, one-way ANOVA found no significant mean differences in exam_score across levels of any multi-level categorical feature (all p > 0.2), and effect sizes were negligible (eta² ≤ 0.004).
+
 ## Data Preparation
 
 ### Cleaning and Preprocessing Steps
