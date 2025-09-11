@@ -139,6 +139,65 @@ Simulated dataset of 1,000 students for educational use (no PII). Link: [Kaggle 
 - Preserve original measurements (study_hours_per_day, sleep_hours, social_media_hours, netflix_hours, attendance, etc.); any scaling happens at modeling time via the pipeline.
 
 ## Experiments and Results
-### Experimental Setup
-### Quantitative Results
+**First experiment** with a simple one-hot encoding pipeline and turning missing values into their own missingness features on training dataset shows:
+1) Random forests performed best with an MSE of 44.3125 and an R2 of 0.8459
+2) AdaBoost came in second with an MSE of 58.4928 and an R2 of 0.7962
+3) Decision Tree in third with an MSE of 102.2975 and an R2 of 0.6441
+
+**Second experiment** with more feature engineering shows that all the models improved in the cross-validation stage but only Adaboost improved during the testing stage, this means that with our new features the models are memorizing the training data (overfitting) and are not generalizing well to unseen data when testing comes.
+Since we have a clear sign that Adaboost improved during testing and the others didnt this proves that our feature engineering did infact capture and explain the relationships of data well and all we need is to prevent overfitting on RandomForests and DecisionTree in order for them to generalize better.
+
+**Solution to overfitting**:
+We can now try parameter hyper-tuning in order to prevent overfitting and improve generalization in RandomForsets, DecisionTree and AdaBoost.
+
+**Third experiment** with parameter hyper-tuning and feature engineering the results we got are:
+<br><br><br><br><br><br><br>
+
+## RandomForests
+
+| Experiment   | MSE       | R2     |
+|--------------|-----------|--------|
+| Experiment 3 | 38.4157   | 0.8501 |
+| Experiment 2 | 39.1560   | 0.8473 |
+| Experiment 1 | 39.0568   | 0.8476 |
+
+| Parameter             | Default Value | Best Value |
+|-----------------------|---------------|------------|
+| `n_estimators`        | 100           | 300        |
+| `max_depth`           | None          | 10         |
+| `min_samples_leaf`    | 1             | 2          |
+| `min_samples_split`   | 2             | 2          |
+
+## AdaBoost
+
+| Experiment   | MSE       | R2     |
+|--------------|-----------|--------|
+| Experiment 3 | 45.1208   | 0.8240 |
+| Experiment 2 | 46.1397   | 0.8200 |
+| Experiment 1 | 52.5298   | 0.7951 |
+
+| Parameter             | Default Value | Best Value |
+|-----------------------|---------------|------------|
+| `n_estimators`        | 50            | 100        |
+| `learning_rate`       | 1.0           | 1          |
+
+## DecisionTree
+
+| Experiment   | MSE       | R2     |
+|--------------|-----------|--------|
+| Experiment 3 | 80.1196   | 0.6875 |
+| Experiment 2 | 97.3846   | 0.6202 |
+| Experiment 1 | 88.1860   | 0.6561 |
+
+| Parameter             | Default Value | Best Value |
+|-----------------------|---------------|------------|
+| `max_depth`           | None          | None       |
+| `min_samples_leaf`    | 1             | 4          |
+| `min_samples_split`   | 2             | 10         |
+
+<br><br><br>
+
 ## Conclusions
+In Conclusion to our final model evaluations we can see that on the second test's results after feature engineering compared to the first raw test the models performed better in cross-validation stage due to overfitting and memorizing the training data but did not end up generalizing well in the testing stage, this does not apply to Adaboost since its a more stable and robust model that learns from past trees by fixing their mistakes therefor it was not affected by overfitting like the other ones.
+
+And in our third stage we can see the overfitting problems totally solved after parameter hyper-tuning especially the max_depth parameter which made the trees simpler and made RandomForests less prone to overfitting which is validated by our test results that show a clear improvement accross all models.
