@@ -6,10 +6,10 @@ Student Habits and Academic Performance
 
 Machine Learning
 
-### Authors (Names and IDs)
+### Authors
 
-Jad Jaraisy - 211758057
-Mohammed Abu Khdeir - 212418818
+Jad Jaraisy
+Mohammed Abu Khdeir
 
 ### Date
 
